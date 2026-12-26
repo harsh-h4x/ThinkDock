@@ -1,6 +1,6 @@
 {
   "name": "thinkdock-workspace",
-  "version": "0.1.1",
+  "version": "0.1.2-preview.1",
   "private": true,
   "type": "module",
   "description": "Human-reviewed multi-model planning and comparison CLI",
@@ -13,5 +13,33 @@
   "scripts": {
     "test": "node --test"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harsh-h4x/ThinkDock.git"
+  },
+  "homepage": "https://github.com/harsh-h4x/ThinkDock#readme",
+  "bugs": {
+    "url": "https://github.com/harsh-h4x/ThinkDock/issues"
+  },
+  "keywords": [
+    "developer-tools",
+    "model-comparison",
+    "human-review",
+    "testing",
+    "cli"
+  ],
+  "files": [
+    "cli.mjs",
+    "core.mjs",
+    "web.html",
+    "web-core.js",
+    "test/",
+    "assets/mark.svg",
+    "assets/demo/",
+    "docs/",
+    "SECURITY.md",
+    "DEPENDENCIES.md",
+    "CONTRIBUTING.md"
+  ]
 }
