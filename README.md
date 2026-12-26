@@ -39,7 +39,7 @@ node cli.mjs compare mock/a mock/b --task "Design a CSV parser" --format json
 npm test
 ```
 
-No dependencies need installation for the source checkout. You can run this on Windows, macOS, or Linux with a compatible Node.js version; current local checks are Linux only. The package is marked private to prevent accidental publication to npm.
+No dependencies need installation for the source checkout. You can run this on Windows, macOS, or Linux with a compatible Node.js version; current local checks are Linux only. The npm-format package is marked private to prevent accidental registry publication. See [npm package preview and offline installation](docs/NPM_PACKAGE.md) for packaging and consumer verification.
 
 ## Providers
 
