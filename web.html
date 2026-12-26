@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ThinkDock — Browser desk</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#09121a;color:#dbe7ee}body{max-width:1080px;margin:auto;padding:28px}h1{font-size:clamp(2rem,5vw,3.5rem);margin:8px 0}.kicker{color:#2ed5bf;font-weight:700;letter-spacing:.13em;font-size:.8rem}p{line-height:1.6;color:#b9cdd8}section{background:#101f2c;border:1px solid #27414f;border-radius:14px;padding:20px;margin:18px 0}label{display:block;font-weight:650;margin:10px 0 8px}textarea,select{width:100%;box-sizing:border-box;background:#09121a;color:#eaf5fa;border:1px solid #486273;border-radius:8px;padding:12px;font:inherit}textarea{min-height:125px;resize:vertical}button,a.button{display:inline-block;background:#173b43;color:#eaf5fa;border:1px solid #2ed5bf;border-radius:7px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;margin:6px 5px 6px 0}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f8bd6b;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{border:1px solid #365160;border-radius:10px;padding:12px}.hint{font-size:.92rem}.toolbar{display:flex;flex-wrap:wrap;gap:5px}.notice{min-height:1.4em;color:#9ce5d8}.warn{color:#f8bd6b}footer{font-size:.88rem;color:#b9cdd8}
+</style>
+<script src="web-core.js" defer></script>
+</head>
+<body>
+<header><p class="kicker">THINKDOCK // NO-KEY BROWSER DESK</p><h1>One task. Many model opinions.</h1><p>Sign in to the AI websites yourself, copy the prepared prompt, paste their answers here and compare them locally. This page never logs in, reads sessions, sends requests or executes answers.</p></header>
+<section aria-labelledby="task-heading"><h2 id="task-heading">01. Prepare the task</h2><label for="mode">Workflow</label><select id="mode"><option value="plan">Implementation plan</option><option value="review">Code and design review</option><option value="compare">Independent model comparison</option></select><label for="task">Authorized, non-sensitive task or code snippet</label><textarea id="task" maxlength="10000" placeholder="Design tests for a CSV parser..."></textarea><div class="toolbar"><button id="prepare" type="button">Prepare prompt</button><button id="copy" type="button">Copy prompt</button></div><label for="prompt">Prepared prompt (review before copying)</label><textarea id="prompt" readonly></textarea><p id="status" class="notice" role="status"></p><p class="hint warn">Do not include access keys, client data or private source. Each provider's account, usage rules and limits still apply.</p></section>
+<section aria-labelledby="models-heading"><h2 id="models-heading">02. Open and compare models</h2><p>Open a site in another tab. Paste your prompt there and send it yourself. Paste the resulting answer into the corresponding box below.</p><div class="grid">
+<div class="card"><a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a><label for="answer-chatgpt">ChatGPT answer</label><textarea id="answer-chatgpt" maxlength="16000"></textarea></div>
+<div class="card"><a class="button" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">Open DeepSeek ↗</a><label for="answer-deepseek">DeepSeek answer</label><textarea id="answer-deepseek" maxlength="16000"></textarea></div>
+<div class="card"><a class="button" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude ↗</a><label for="answer-claude">Claude answer</label><textarea id="answer-claude" maxlength="16000"></textarea></div>
+<div class="card"><a class="button" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a><label for="answer-gemini">Gemini answer</label><textarea id="answer-gemini" maxlength="16000"></textarea></div></div>
+<label for="decision">Your decision and test plan</label><textarea id="decision" maxlength="8000" placeholder="What agrees? What needs independent testing?"></textarea><button id="download" type="button">Download plain-text review</button><button id="clear" type="button">Clear all text</button></section>
+<footer>Local-first · No API key · No tracking · No background requests · Answers remain untrusted and are never executed.</footer>
+</body>
+</html>

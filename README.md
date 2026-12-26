@@ -16,7 +16,11 @@ ThinkDock is an original dependency-free Node.js CLI for general software design
 
 Model comparisons are not a proof of correctness; disagreement is a useful review signal. ThinkDock asks for concise decision summaries and trade-offs, not hidden reasoning. API availability and pricing depend on the provider and your account. ChatGPT subscriptions do not necessarily include API credits.
 
-## Quick start (Node.js 20+)
+## No-key browser desk
+
+Open `web.html` from the downloaded source in your browser. No service API key or local Node runtime is required for this interface. Prepare a prompt, open ChatGPT, DeepSeek, Claude or Gemini through the official links, sign in and send it yourself, then paste the answers into the local side-by-side desk. Export a review report after checking the contents. The desk has no network requests, session access or automation; provider web quotas still apply. If you prefer actual automatic model calls without API keys, a trusted, installed local Ollama model is supported by the CLI. Model availability and hardware requirements vary.
+
+## Optional CLI (Node.js 20+)
 
 ```sh
 node cli.mjs --help
