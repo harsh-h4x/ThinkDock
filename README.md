@@ -6,6 +6,16 @@
 
 ThinkDock is an original dependency-free Node.js CLI for general software design, code review and test planning across OpenAI, DeepSeek, Anthropic Claude, Google Gemini and a trusted local Ollama service. It is a preview, not an autonomous IDE or a claim of enterprise certification. Its offline mock is available without credentials and does not call an AI.
 
+## See the offline comparison
+
+![Actual terminal replay: Node.js version, mock comparison, and 17 passing offline tests](assets/demo/terminal.gif)
+
+[Static screenshot](assets/demo/terminal.png) · [Captured transcript and reproduction details](docs/OFFLINE_DEMO.md).
+
+This is actual output from the deterministic mock mode on Linux. Both mock
+responses are fixed demonstration text, not live AI model responses. No
+credentials or network requests are needed for this demo.
+
 ## Why ThinkDock?
 
 - Explicit provider/model selection; one model for planning/review, two independent responses for comparison.

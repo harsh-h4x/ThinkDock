@@ -1,0 +1,21 @@
+{
+  "kind": "rendered transcript replay",
+  "platform": "Linux x86_64",
+  "captured_commands": [
+    {
+      "command": "node --version",
+      "stdout": "v24.24.0",
+      "returncode": 0
+    },
+    {
+      "command": "node cli.mjs compare mock/a mock/b --task \"Design a CSV parser\" --format markdown",
+      "stdout": "# ThinkDock \u2022 compare\n\n## mock / a \u2014 ok\n\nOffline demo only: define acceptance criteria; split the task into small reviewable changes; add deterministic tests; review documentation and edge cases.\n\n## mock / b \u2014 ok\n\nOffline demo only: define acceptance criteria; split the task into small reviewable changes; add deterministic tests; review documentation and edge cases.\n\nIndependent suggestions, not verified facts or executed changes. Review before using.",
+      "returncode": 0
+    },
+    {
+      "command": "node --test --test-reporter=tap | grep -E '^# (tests|pass|fail)'",
+      "stdout": "# tests 17\n# pass 17\n# fail 0",
+      "returncode": 0
+    }
+  ]
+}
