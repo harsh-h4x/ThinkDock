@@ -8,10 +8,12 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: ['22', '24']
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,3 +21,4 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node cli.mjs plan mock/demo --task "Design a unit test plan"
+      - run: npm run test:package

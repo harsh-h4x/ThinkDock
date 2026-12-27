@@ -8,6 +8,7 @@ From a freshly checked-out copy of this revision on Node.js 20 or newer:
 
 ```sh
 npm test
+npm run test:package
 npm pack --dry-run --offline --ignore-scripts --json
 npm pack --offline --ignore-scripts
 ```
@@ -21,7 +22,7 @@ npm exec --offline -- thinkdock --help
 npm exec --offline -- thinkdock compare mock/a mock/b --task "Design a CSV parser" --format json
 ```
 
-The package has no npm runtime dependencies. Its allowlist includes the CLI, core, the manual browser comparison desk, documentation, license, tests, and existing synthetic demo media. Use `npm pack --dry-run` to inspect packaged paths before building; it must not contain account data, environment files, credentials, or unrelated repository contents. The browser desk is local HTML, not a browser extension or automated model login.
+The automated smoke check packs the checkout, creates a fresh temporary consumer project, installs the actual tarball without network or lifecycle scripts, exercises the installed command in mock and stdin modes, verifies the consent guard, prints the SHA-256 of that specific tarball, and removes the temporary directory. GitHub Actions runs it alongside the unit tests on Linux, Windows and macOS. The package has no npm runtime dependencies. Its allowlist includes the CLI, core, the manual browser comparison desk, documentation, license, tests, and existing synthetic demo media. Use `npm pack --dry-run` to inspect packaged paths before building; it must not contain account data, environment files, credentials, or unrelated repository contents. The browser desk is local HTML, not a browser extension or automated model login.
 
 Verification scope: offline unit and mock CLI tests only. Mock answers are fixed demonstration text, not live model responses. No provider account or API token is needed; no network inference is part of the verification.
 

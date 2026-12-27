@@ -35,6 +35,7 @@ node cli.mjs --help
 node cli.mjs plan mock/demo --task "Plan a weather dashboard with tests"
 node cli.mjs compare mock/a mock/b --task "Design a CSV parser" --format json
 npm test
+npm run test:package
 ```
 
 No dependencies need installation for the source checkout. You can run this on Windows, macOS, or Linux with a compatible Node.js version; current local checks are Linux only. The npm-format package is marked private to prevent accidental registry publication. See [npm package preview and offline installation](docs/NPM_PACKAGE.md) for packaging and consumer verification.
@@ -72,7 +73,7 @@ The shell redirection is your choice; ThinkDock itself does not inspect paths. T
 
 ## Verification
 
-Current development verification: offline core fixture tests, CLI mock smoke and local npm package inspection. Provider adapters are verified against documented request/response shapes and mocked fixtures, **not live authenticated model calls**. Review output and independently test all suggested changes before using them.
+Verification checks: offline core fixture tests, CLI mock smoke, and isolated installation of the packed npm artifact followed by installed-command smoke tests. Provider adapters are verified against documented request/response shapes and mocked fixtures, **not live authenticated model calls**. Review output and independently test all suggested changes before using them.
 
 Documentation: [OpenAI](https://developers.openai.com/api/reference/resources/chat), [DeepSeek](https://api-docs.deepseek.com/api/create-chat-completion/), [Anthropic](https://platform.claude.com/docs/en/api/messages), [Gemini](https://ai.google.dev/api/generate-content), [Ollama](https://docs.ollama.com/api/chat).
 

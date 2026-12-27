@@ -11,7 +11,8 @@
     "thinkdock": "cli.mjs"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:package": "node scripts/package-smoke.mjs"
   },
   "license": "MIT",
   "repository": {
@@ -34,6 +35,7 @@
     "core.mjs",
     "web.html",
     "web-core.js",
+    "scripts/package-smoke.mjs",
     "test/",
     "assets/mark.svg",
     "assets/demo/",
