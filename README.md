@@ -2,9 +2,7 @@
 
 <p align="center"><img src="assets/mark.svg" alt="ThinkDock three-model comparison mark" width="130"></p>
 
-**One workspace. Several models. Human-reviewed decisions.**
-
-ThinkDock is an original dependency-free Node.js CLI for general software design, code review and test planning across OpenAI, DeepSeek, Anthropic Claude, Google Gemini and a trusted local Ollama service. It is a preview, not an autonomous IDE or a claim of enterprise certification. Its offline mock is available without credentials and does not call an AI.
+A dependency-free Node.js CLI for general software design, code review and test planning with explicitly selected OpenAI, DeepSeek, Claude, Gemini or local Ollama providers. This preview includes a deterministic offline mock that needs no credentials and does not call a model. No autonomous IDE or action execution.
 
 ## See the offline comparison
 
