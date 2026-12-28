@@ -56,6 +56,29 @@ try {
   const review = JSON.parse(cli(['review', 'mock/demo', '--stdin', '--format', 'json'], { input: 'Check the tests for a calculator.\n' }).stdout);
   assert.equal(review.results[0].status, 'ok');
   assert.match(cli(['plan', 'openai/example', '--task', 'Test a calculator'], { expectedStatus: 2 }).stderr, /Explicit --consent required/);
+  // Validate the installed consumer package, not just its source manifest.
+  const installed = JSON.parse(readFileSync(join(consumer, 'node_modules', manifest.name, 'package.json'), 'utf8'));
+  assert.equal(installed.name, manifest.name);
+  assert.equal(installed.version, manifest.version);
+  assert.equal(installed.private, true, 'Preview package must remain private until publication is approved');
+  assert.equal(installed.bin.thinkdock, 'cli.mjs');
+  for (const field of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
+    assert.deepEqual(installed[field] ?? {}, {}, `Unexpected ${field}`);
+  }
+
+  // Installer-level negative tests: invalid invocation must not emit a success payload.
+  for (const [args, pattern] of [
+    [['plan', 'mock/demo'], /Select exactly one input/],
+    [['plan', 'mock/demo', '--task', 'Test a calculator', '--stdin'], /Select exactly one input/],
+    [['plan', 'mock/demo', '--task', 'Test a calculator', '--format', 'xml'], /Unknown output format/],
+    [['plan', 'invalid/demo', '--task', 'Test a calculator'], /Unknown provider/],
+    [['plan', 'mockdemo', '--task', 'Test a calculator'], /Expected provider\/model/]
+  ]) {
+    const rejected = cli(args, { expectedStatus: 2 });
+    assert.match(rejected.stderr, pattern);
+    assert.equal(rejected.stdout.trim(), '');
+  }
+
   console.log(`Installed package smoke passed: ${manifest.name}@${manifest.version}, ${paths.size} files, SHA-256 ${createHash('sha256').update(readFileSync(artifact)).digest('hex')}`);
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 });
