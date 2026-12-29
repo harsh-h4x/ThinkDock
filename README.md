@@ -38,7 +38,7 @@ npm test
 npm run test:package
 ```
 
-No dependencies need installation for the source checkout. You can run this on Windows, macOS, or Linux with a compatible Node.js version; current local checks are Linux only. The npm-format package is marked private to prevent accidental registry publication. See [npm package preview and offline installation](docs/NPM_PACKAGE.md) for packaging and consumer verification.
+No dependencies need installation for the source checkout. The source and install smoke workflow passed on Windows, macOS and Linux with Node.js 22/24; the recorded demonstration itself is Linux only. The npm-format package is marked private to prevent accidental registry publication. There is no currently available tagged GitHub release or npm registry publication. See [npm package preview and offline installation](docs/NPM_PACKAGE.md) for packaging and consumer verification.
 
 ## Providers
 
