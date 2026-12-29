@@ -77,4 +77,6 @@ Verification checks: offline core fixture tests, CLI mock smoke, and isolated in
 
 Documentation: [OpenAI](https://developers.openai.com/api/reference/resources/chat), [DeepSeek](https://api-docs.deepseek.com/api/create-chat-completion/), [Anthropic](https://platform.claude.com/docs/en/api/messages), [Gemini](https://ai.google.dev/api/generate-content), [Ollama](https://docs.ollama.com/api/chat).
 
-MIT license. AI-assisted design and implementation; independent reviews welcome.
+MIT license. Development used AI assistance.
+
+**Verification checked 29 December 2026:** [6/6 CI jobs passed](https://github.com/harsh-h4x/ThinkDock/actions/runs/52387466965) for Node.js 22/24 package tests on macOS, Windows and Linux (mock provider only). This records the tested revision, not a new production-readiness certification.
